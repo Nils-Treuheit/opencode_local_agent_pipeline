@@ -1,4 +1,4 @@
-# opencode_local_pipeline
+# OpenCode Local Agent Pipeline (OCLAP)
 
 A hybrid agentic research and PDF-ingestion pipeline built on OpenCode V2.
 
