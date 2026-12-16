@@ -1,0 +1,20 @@
+{
+  "plugins": ["/home/nils/vesper/.opencode/plugins/vesper"],
+  "mcp": {
+    "servers": {
+      "vesper": {
+        "type": "local",
+        "command": ["/home/nils/vesper/target/release/vesper", "mcp"],
+        "cwd": "/home/nils/vesper",
+        "environment": {
+          "VESPER_DNS": "adguard",
+          "VESPER_NINFER_URL": "http://127.0.0.1:20260/v1"
+        }
+      }
+    },
+    "timeout": {
+      "startup": 45000,
+      "execution": 600000
+    }
+  }
+}

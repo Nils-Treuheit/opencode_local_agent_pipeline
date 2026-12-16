@@ -1,0 +1,104 @@
+{
+  "tiers": {
+    "fast": {
+      "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k",
+      "context_tokens": 131072,
+      "max_estimated_tokens": 48000,
+      "timeout_seconds": 1800,
+      "thinking": false
+    },
+    "deep": {
+      "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-96k-medium",
+      "ollama_host": "127.0.0.1:20261",
+      "context_tokens": 262144,
+      "max_estimated_tokens": 240000,
+      "timeout_seconds": 2700,
+      "thinking": true,
+      "profiles": [
+        {
+          "max_estimated_tokens": 90000,
+          "context_tokens": 98304,
+          "models": {
+            "low": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-96k-low",
+            "medium": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-96k-medium"
+          },
+          "vision_models": {
+            "low": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-96k-low",
+            "medium": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-96k-medium"
+          }
+        },
+        {
+          "max_estimated_tokens": 120000,
+          "context_tokens": 131072,
+          "models": {
+            "low": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-low",
+            "medium": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-medium",
+            "xhigh": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-xhigh"
+          },
+          "vision_models": {
+            "low": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-low",
+            "medium": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-medium",
+            "xhigh": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k-xhigh"
+          }
+        },
+        {
+          "max_estimated_tokens": 240000,
+          "context_tokens": 262144,
+          "models": {
+            "low": "ollama/qwen3.8:27b-mtp2-ud_q4_K_XL-256k-low",
+            "medium": "ollama/qwen3.8:27b-mtp2-ud_q4_K_XL-256k-medium",
+            "high": "ollama/qwen3.8:27b-mtp2-ud_q4_K_XL-256k-high"
+          }
+        }
+      ]
+    }
+  },
+  "classification": {
+    "chars_per_token": 3.6,
+    "max_files_fast": 3,
+    "hysteresis": 2,
+    "affinity_window_seconds": 900,
+    "fast_margin_tokens": 6000,
+    "complexity_markers": [
+      "refactor",
+      "architecture",
+      "design",
+      "trade-off",
+      "tradeoff",
+      "root cause",
+      "deadlock",
+      "race condition",
+      "concurrency",
+      "async",
+      "lifecycle",
+      "migration",
+      "migrate",
+      "schema",
+      "protocol",
+      "performance",
+      "optimize",
+      "profil",
+      "security",
+      "vulnerab",
+      "backward compat",
+      "cross-runtime",
+      "end-to-end",
+      "end to end",
+      "why does",
+      "explain",
+      "investigate",
+      "diagnose",
+      "dead code",
+      "audit"
+    ],
+    "deep_only_markers": [
+      "think step by step",
+      "step by step",
+      "reason carefully",
+      "think hard",
+      "deeply",
+      "prove",
+      "formal reasoning"
+    ]
+  }
+}
