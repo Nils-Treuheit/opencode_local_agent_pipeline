@@ -1,0 +1,38 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/big-pickle",
+  "default_agent": "pipeline-orchestrator",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "websearch": {
+    "provider": "random"
+  },
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 12000
+    },
+    "buffer": "15%"
+  },
+  "tool_output": {
+    "max_lines": 1200,
+    "max_bytes": 40000
+  },
+  "experimental": {
+    "subagent_depth": 2,
+    "todo": true
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ]
+}

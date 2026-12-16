@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated run artifacts
+briefs/
+research/
+download_scripts/
+downloads/
+work/
+pdf_ingest_lists/
+corpus/
+reports/
+state/
+
+# Keep example inputs
+!examples/

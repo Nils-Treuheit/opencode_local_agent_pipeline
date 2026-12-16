@@ -1,0 +1,83 @@
+# opencode_local_pipeline
+
+A hybrid agentic research and PDF-ingestion pipeline built on OpenCode V2.
+
+- **Cloud (discovery only):** `opencode/big-pickle` performs online research and proposes a download manifest. No document contents are sent to the cloud by default.
+- **Local (reasoning and synthesis):** the pipeline dispatches to model IDs already registered in the OpenCode harness — Qwen4 (primary), Qwen3.6 (fast path), Qwen3.8 (fallback) and Inkling-2 (long-context) via NInfer, with Ollama fallbacks.
+- **Deterministic control plane:** Python validates every artifact boundary, renders shell from data, downloads with policy checks, inspects PDFs, enforces QA, and owns run state.
+
+Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) before changing the pipeline; [`docs/RUNBOOK.md`](docs/RUNBOOK.md) contains commands.
+
+## Stage map
+
+| Stage | Owner | Model |
+| --- | --- | --- |
+| `research` | `web-researcher` | cloud `opencode/big-pickle` |
+| `plan` | `download-planner` | cloud `opencode/big-pickle` |
+| `validate_plan` | `validate_artifacts.py` + `plan-reviewer` | `ninfer/qwen4-35b-a3b#medium` |
+| `render`, `download`, `inspect`, `skeleton_ingest` | Python | — |
+| `route_ingest`, `repair` | `ingest-router`, `repairer` | `ninfer/qwen3.6-35b-a3b-mtp3#low` |
+| `triage_large`, `synthesize` | `pdf-triage`, `synthesizer` | `ninfer/Inkling-2-Mini-UD-Q4_K_XL-ninfer-v3_maxCTX` |
+| `extract`, `qa` | `content-extractor`, `qa-judge` | `ninfer/qwen4-35b-a3b#medium` |
+| `finalize` | `finalize.py` | — |
+
+## Model routing
+
+`config/models.json` defines role ladders. NInfer candidates are selected by asking the model-control app at `127.0.0.1:20268` for its `/models` profile catalogue — not by probing the OpenAI port, which is closed until a profile is loaded. The runner then calls `scripts/model_control.py` to:
+
+1. require idle sessions,
+2. release managed engines with `POST /unload`,
+3. load the exact profile with `POST /ninfer/start`,
+4. verify residency through `/status`,
+5. unload with `POST /ninfer/unload` when the stage finishes.
+
+Agents never call the control API. Lifecycle state is recorded in `state/<run-id>/model_control.json`. See [`docs/MODELS.md`](docs/MODELS.md).
+
+## Quick start
+
+```bash
+python3 scripts/new_brief.py \
+  --run-id demo-research \
+  --topic "OpenCode local research pipelines" \
+  --question "How can a cloud researcher hand off to local models safely?" \
+  --scope "Public documentation and PDFs only" \
+  --keywords "opencode,local models,pdf ingestion"
+
+python3 scripts/run_pipeline.py --run-id demo-research --dry-run
+# Review the printed plan, then run with an explicit download gate:
+python3 scripts/run_pipeline.py --run-id demo-research --confirm-download
+```
+
+Useful overrides: `--max-docs 3` for a smoke run, `--stages research,plan` for one segment, `--no-cloud` to reuse existing research artifacts, `--local-model <provider/model>` to force a single local model, `--cloud-model` to pin a cloud model.
+
+## Safety rules
+
+- Models emit artifact data only; `scripts/render_download_scripts.py` generates shell with `shlex.quote`.
+- Downloads require HTTPS, destination paths under `downloads/<run-id>/`, size limits, and hash checks.
+- Downloads stop unless `--confirm-download` or `--auto-download` is passed.
+- PDF facts come from `pdfinfo`/`pdftotext`; model routing enriches them but cannot invent page counts or hashes.
+- Every claim must be cited as `source_id` plus URL and, for PDFs, `doc_id p.N`.
+- QA uses bounded repair loops (maximum two attempts from `config/policy.json`).
+
+## Layout
+
+```text
+opencode.json              V2 harness config (default cloud model, agents, permissions)
+AGENTS.md                  project authority for agents
+config/                    network/path/limits policy and model ladders
+schemas/                   JSON Schemas for brief, sources, manifest, ingest
+scripts/                   deterministic control plane and runner
+.opencode/agents/          stage agents (markdown + YAML frontmatter)
+.opencode/commands/        interactive equivalents
+.opencode/skills/          reusable contracts loaded via the skill tool
+docs/                      architecture, model, artifact and run documentation
+briefs/, research/, ...    run artifacts (see docs/ARTIFACTS.md)
+state/<run-id>/            run state, sessions, logs, validations, reviews
+```
+
+## Requirements
+
+- Python 3.10+ with `jsonschema` and `requests` (see `requirements.txt`).
+- OpenCode CLI with the configured cloud provider and the local providers from the harness config.
+- `poppler-utils` (`pdfinfo`, `pdftotext`) for PDF inspection.
+- The loopback model-control app for NInfer lifecycle; Ollama fallbacks work without it.

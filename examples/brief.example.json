@@ -1,0 +1,13 @@
+{
+  "id": "demo-research",
+  "topic": "Local-first research pipelines",
+  "question": "How can a cloud researcher hand off evidence to local models without leaking document contents?",
+  "scope": "Public documentation and openly licensed PDF reports",
+  "created_at": "2026-11-26T00:00:00Z",
+  "keywords": ["opencode", "local models", "pdf ingestion", "evidence pipeline"],
+  "max_sources": 8,
+  "include_domains": ["opencode.ai", "arxiv.org"],
+  "exclude_domains": [],
+  "target_formats": ["pdf"],
+  "constraints": "Prefer primary sources with explicit licenses; unknown metadata must be null."
+}

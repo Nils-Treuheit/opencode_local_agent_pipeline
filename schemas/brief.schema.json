@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/brief.schema.json",
+  "title": "Research brief",
+  "type": "object",
+  "required": ["id", "topic", "question", "scope", "created_at", "keywords", "max_sources"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$" },
+    "topic": { "type": "string", "minLength": 3 },
+    "question": { "type": "string", "minLength": 10 },
+    "scope": { "type": "string", "minLength": 3 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "keywords": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 30 },
+    "max_sources": { "type": "integer", "minimum": 1, "maximum": 40 },
+    "include_domains": { "type": "array", "items": { "type": "string" } },
+    "exclude_domains": { "type": "array", "items": { "type": "string" } },
+    "target_formats": { "type": "array", "items": { "type": "string" }, "default": ["pdf"] },
+    "constraints": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

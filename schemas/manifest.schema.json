@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/manifest.schema.json",
+  "title": "Download manifest",
+  "type": "object",
+  "required": ["schema_version", "run_id", "brief_id", "generated_by", "created_at", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "run_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$" },
+    "brief_id": { "type": "string" },
+    "generated_by": { "type": "string" },
+    "created_at": { "type": "string" },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "source_id", "url", "dest", "filename", "sha256", "expected_bytes", "license", "title", "priority", "reason", "extract_pdf", "tags"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^D[0-9]{3,}$" },
+          "source_id": { "type": "string", "pattern": "^S[0-9]{3,}$" },
+          "url": { "type": "string", "format": "uri" },
+          "dest": { "type": "string", "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$" },
+          "filename": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" },
+          "expected_bytes": { "type": ["integer", "null"], "minimum": 0 },
+          "license": { "type": ["string", "null"] },
+          "title": { "type": "string", "minLength": 2 },
+          "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "reason": { "type": "string", "minLength": 5 },
+          "extract_pdf": { "type": "boolean" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

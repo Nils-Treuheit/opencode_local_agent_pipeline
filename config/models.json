@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "model_control": {
+    "url": "http://127.0.0.1:20268",
+    "probe_endpoint": "http://127.0.0.1:20268/models",
+    "start_timeout_seconds": 600,
+    "drain_timeout_seconds": 60,
+    "unload_timeout_seconds": 120,
+    "enabled": true
+  },
+  "timeouts_seconds": {
+    "cloud": 1800,
+    "reason": 900,
+    "reason-long": 1800,
+    "fast": 480,
+    "long": 1800
+  },
+  "roles": {
+    "cloud": {
+      "model": "opencode/big-pickle",
+      "kind": "cloud",
+      "note": "OpenCode Console model (Big Pickle). Online research and artifact planning only."
+    },
+    "reason": {
+      "kind": "local",
+      "candidates": [
+        { "model": "ninfer/qwen4-35b-a3b#medium", "control": "ninfer", "note": "Qwen4 primary deep reasoning; loaded through model-control." },
+        { "model": "ninfer/qwen3.6-35b-a3b-mtp3#medium", "control": "ninfer", "note": "Faster reason fallback." },
+        { "model": "ninfer/qwen3.8-27b-nvfp4#medium", "control": "ninfer", "note": "DFlash2 fallback behind qwen4/qwen3.6." },
+        { "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k", "endpoint": "http://127.0.0.1:20261/v1/models" }
+      ]
+    },
+    "reason-long": {
+      "kind": "local",
+      "candidates": [
+        { "model": "ninfer/qwen4-35b-a3b#medium", "control": "ninfer", "note": "Qwen4 primary for page-cited extraction." },
+        { "model": "ninfer/qwen3.8-27b-nvfp4#medium", "control": "ninfer", "note": "DFlash2 fallback behind qwen4." },
+        { "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-256k", "endpoint": "http://127.0.0.1:20261/v1/models" }
+      ]
+    },
+    "fast": {
+      "kind": "local",
+      "candidates": [
+        { "model": "ninfer/qwen3.6-35b-a3b-mtp3#low", "control": "ninfer", "note": "Bounded routing/repair; low effort only." },
+        { "model": "ninfer/qwen3.6-35b-a3b#low", "control": "ninfer", "note": "Fallback Qwen3.6 profile." },
+        { "model": "ninfer/qwen3.8-27b-nvfp4#medium", "control": "ninfer", "note": "DFlash2 fallback behind qwen3.6 (medium/high only)." },
+        { "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-128k", "endpoint": "http://127.0.0.1:20261/v1/models" }
+      ]
+    },
+    "long": {
+      "kind": "local",
+      "candidates": [
+        { "model": "ninfer/Inkling-2-Mini-UD-Q4_K_XL-ninfer-v3_maxCTX", "control": "ninfer", "note": "Inkling-2 256k profile from the configured harness." },
+        { "model": "ninfer/qwen4-35b-a3b#medium", "control": "ninfer", "note": "Qwen4 fallback long-context candidate." },
+        { "model": "ninfer/qwen3.8-27b-nvfp4#medium", "control": "ninfer", "note": "DFlash2 fallback behind qwen4." },
+        { "model": "ollama/qwen3.8:27b-mtp4-ud_q4_K_XL-256k", "endpoint": "http://127.0.0.1:20261/v1/models" }
+      ]
+    }
+  }
+}

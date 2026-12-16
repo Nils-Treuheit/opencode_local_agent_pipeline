@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "limits": {
+    "max_sources": 40,
+    "max_downloads": 30,
+    "max_bytes_per_file": 200000000,
+    "max_total_bytes": 1000000000,
+    "max_pdf_pages": 2000,
+    "request_timeout_seconds": 60,
+    "retries": 3,
+    "delay_between_requests_seconds": 1.0,
+    "qwen_chunk_pages": 24,
+    "inkling_chunk_pages": 120,
+    "large_document_pages": 80,
+    "max_scanned_pages": 40
+  },
+  "network": {
+    "allowed_schemes": ["https", "http"],
+    "blocked_hosts": [
+      "localhost",
+      "127.0.0.1",
+      "0.0.0.0",
+      "::1",
+      "169.254.169.254",
+      "metadata.google.internal"
+    ],
+    "blocked_host_suffixes": [".local", ".internal", ".localhost"],
+    "require_https_for_download": true,
+    "user_agent": "opencode-local-pipeline/0.1 (research; contact: local-admin)"
+  },
+  "paths": {
+    "writable_roots": [
+      "briefs",
+      "research",
+      "download_scripts",
+      "downloads",
+      "work",
+      "pdf_ingest_lists",
+      "corpus",
+      "reports",
+      "state"
+    ],
+    "download_root": "downloads",
+    "work_root": "work",
+    "ingest_root": "pdf_ingest_lists",
+    "corpus_root": "corpus"
+  },
+  "qa": {
+    "min_citation_coverage": 0.8,
+    "max_repair_attempts": 2
+  }
+}

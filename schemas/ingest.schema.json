@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/ingest.schema.json",
+  "title": "One PDF ingest record (one JSON object per line)",
+  "type": "object",
+  "required": ["doc_id", "source_id", "path", "sha256", "url", "title", "pages", "language", "strategy", "page_ranges", "priority", "tags", "reason", "status", "quality"],
+  "additionalProperties": false,
+  "properties": {
+    "doc_id": { "type": "string", "pattern": "^D[0-9]{3,}$" },
+    "source_id": { "type": "string", "pattern": "^S[0-9]{3,}$" },
+    "path": { "type": "string", "minLength": 3 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "url": { "type": "string", "format": "uri" },
+    "title": { "type": "string" },
+    "pages": { "type": "integer", "minimum": 1 },
+    "language": { "type": "string", "minLength": 2 },
+    "strategy": { "enum": ["text", "ocr", "vision"] },
+    "page_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "focus"],
+        "additionalProperties": false,
+        "properties": {
+          "start": { "type": "integer", "minimum": 1 },
+          "end": { "type": "integer", "minimum": 1 },
+          "focus": { "type": "string", "minLength": 2 }
+        }
+      }
+    },
+    "priority": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "reason": { "type": "string", "minLength": 5 },
+    "status": { "enum": ["pending", "ingest", "skip", "needs_ocr"] },
+    "quality": { "enum": ["good", "medium", "poor", "unknown"] },
+    "reviewer_model": { "type": ["string", "null"] },
+    "reviewed_at": { "type": ["string", "null"] }
+  }
+}
